@@ -100,5 +100,5 @@ Note the honest subtlety in ④: pure semantic recall ranks the stale and curren
 It's not a one-off — it's a reusable **doctrine** ("memory-as-provenance-ledger") that reframes Walrus Memory's append-only design as its headline feature: trustworthy, auditable agent memory. It generates consistent, structured writes and works in any MCP client with zero custom code.
 
 ## Links
-- Prompt + proof script + this write-up: **https://github.com/Nuel-osas/gaffer-walrus** (see `S5-SUBMISSION.md`, `scripts/provenance-demo.mts`)
+- Prompt + proof script + this write-up: **https://github.com/Nuel-osas/gaffer** (see `S5-SUBMISSION.md`, `scripts/provenance-demo.mts`)
 - MemWal feedback issues (bug-bounty track): see `FEEDBACK.md`
