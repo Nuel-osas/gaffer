@@ -68,21 +68,22 @@ whose memory can be trusted because it can be proven.
 
 Ran a realistic multi-day UK-relocation planning session through the prompt's exact behaviour. Script: [`scripts/provenance-demo.mts`](scripts/provenance-demo.mts) — reproduce with `npx tsx scripts/provenance-demo.mts`.
 
-- **Agent (MemWalAccount):** `0x3d3d70d6545730157328397c28a67bd7b01d0caaa0c8bd10c5f993553fe7b805`
+- **Agent (MemWalAccount), Walrus MAINNET:** `0x46922628bcd4d2f0c136593fe2078ea6359503a4b9da41178ac0ea805dcf4c0c`
+  — [view on Suiscan](https://suiscan.xyz/mainnet/object/0x46922628bcd4d2f0c136593fe2078ea6359503a4b9da41178ac0ea805dcf4c0c) · [creation tx](https://suiscan.xyz/mainnet/tx/9AoeXt8J6oh266dqqjC8h6ra9QrU3PQr7pgadcDRLyBs)
 - **Namespace:** `mem:relocation-uk`
-- **11 verifiable writes** (10 bulk + 1 supersede), all resolvable blobs.
+- **11 verifiable mainnet writes** (10 bulk + 1 supersede), all resolvable blobs.
 
 | Behaviour | Result |
 |---|---|
 | ① Bulk write | 10/10 structured ledger entries written |
 | ② Dedup-before-write | re-writing an existing decision → nearest distance **0.199 < 0.25 → skipped** |
 | ③ Supersede (append, not delete) | wrong £26,200 fact corrected by appending a `[SUPERSEDES …]` £38,700 entry; **old blob preserved** |
-| ④ Cite by blob | recall surfaced the current entry (`d=0.452`) above the superseded one (`d=0.489`); agent answers **"£38,700 — per memory (blob Kdbw…), gov.uk, 2026-07-03"** |
+| ④ Cite by blob | recall surfaced the current entry (`d=0.468`) above the superseded one (`d=0.489`); agent answers **"£38,700 — per memory (blob oM4H…), gov.uk, 2026-07-03"** |
 | ⑤ Refuse to fabricate | "user's blood type" → nearest distance **0.647, nothing relevant → "I don't have that in memory"** |
 
-**Receipts (open — encrypted ciphertext = the blob exists on Walrus):**
-- https://aggregator.walrus-testnet.walrus.space/v1/blobs/YXUO4lgS4wiMEsYQ0hl3zc3gt2Lrw8L2asP9eIk9l_M (a DECISION entry)
-- https://aggregator.walrus-testnet.walrus.space/v1/blobs/KdbwpGsSWw72OxPp63eCoAvCp7JjfkWANFNIDMdHquI (the SUPERSEDES entry)
+**Receipts (Walrus mainnet — open them; encrypted ciphertext = the blob exists on Walrus):**
+- https://aggregator.walrus-mainnet.walrus.space/v1/blobs/kUXuctes2v4SYfOYEnU3aZtDFjihvyJJFWWDmiizLKE (a DECISION entry)
+- https://aggregator.walrus-mainnet.walrus.space/v1/blobs/oM4HWq_wHk44yG5xQWxykYLiIVXpc1Azd9PQRqZN9eA (the SUPERSEDES entry)
 
 Note the honest subtlety in ④: pure semantic recall ranks the stale and current salary facts almost equally (0.489 vs 0.452) — vector distance alone can't tell *current* from *superseded*. The **provenance schema is what resolves it**: the agent prefers the `[SUPERSEDES]` entry. That's the whole argument for treating memory as a ledger rather than a bag of vectors.
 
