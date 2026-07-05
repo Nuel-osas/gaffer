@@ -47,6 +47,15 @@ Workaround: use a `.mts` entry / `"type":"module"`. **Ask:** either ship a CJS b
 
 ---
 
+## Issue 5 — no native supersede/soft-delete; `recall` can't distinguish current from stale
+**Type:** feature request (high value)
+
+Walrus Memory is append-only (good — it's what makes memory auditable). But there's no first-class way to mark a memory as *superseded*, and `recall` ranks purely on vector distance, so an outdated fact and its correction come back almost equally ranked. Measured in a live run: an obsolete "salary threshold £26,200" entry (`d=0.489`) and its correction "£38,700" (`d=0.452`) were effectively tied — a naïve agent would cite the stale one.
+
+Workaround we shipped: encode `[SUPERSEDES <old_blob_id>]` in the memory text and have the prompt prefer it (see the "Provenance Memory" prompt). It works, but it's convention, not enforced.
+
+**Ask:** a lightweight supersession primitive — e.g. `memwal_supersede(old_blob_id, new_text)` that tombstones the old vector from default recall while keeping the blob on Walrus (auditable but not surfaced), or a `recall` flag to exclude superseded entries. This would make "correct a fact without deleting history" a one-call operation.
+
 ### Also worth flagging (lower priority)
 - Docs reference `https://relayer.memory.walrus.xyz` while the SDK default `serverUrl` is `https://relayer.memwal.ai`. Both resolve, but clarifying the canonical host would help.
 - `remember` → full Walrus upload latency is ~20s; documenting expected timings (and steering bulk/async use) would set expectations.
